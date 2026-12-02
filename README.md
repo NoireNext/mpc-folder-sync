@@ -1,5 +1,7 @@
 # MPC Folder Sync
 
+[![MPC Plugins](https://mpcplugins.github.io/badge/mpc-folder-sync.svg)](https://thediskking.com/plugins/mpc-folder-sync/)
+
 An instrument plugin (shows up as a plugin program on the main screen, under "Plugins") for Akai MPC standalone devices, by Noirescripts. At the press of a button it copies a folder from the MPC to a server or NAS using **rsync over SSH**. It produces no sound. **rsync and an SSH client are bundled with the plugin** (statically built for arm32 and arm64), so the MPC does not need to provide anything.
 
 ## Using it on the MPC
@@ -21,6 +23,10 @@ Loading a project never starts a sync by itself.
 ![MPC Folder Sync on the MPC screen](docs/screenshot.png)
 
 A step-by-step guide with a configuration example is in the [manual](docs/manual.md).
+
+## Download
+
+Get the latest `mpc-folder-sync-<version>-mpc-sdk.zip` from the [Releases](https://github.com/NoireNext/mpc-folder-sync/releases) page.
 
 ## Installation
 
@@ -73,7 +79,7 @@ For the duration of the sync, rsync, the SSH client and the key are copied to `/
 
 ## Limits / not tested on hardware
 
-- Confirmed on an MPC One (Gen 1, OS 3.10.1): plugin appears under Plugins, button, status, progress, job list and a real sync work.
+- Confirmed on an MPC One (Gen 1, OS 3.10.1): plugin appears under Plugins, button, status, progress, job list, touch selection and a real sync work (see `tested.json`).
 - Tested: build for arm32, arm64 and native, validation, host simulator, and sync against a local SSH server with the built programs (dry run, copying, deleting, OpenSSH key, password login, excludes, progress, error cases, abort, cleanup). The ARM programs themselves could not be run in the test environment.
 - Text displays are limited to about 31 characters; for long paths the start is replaced by `...`.
 - Plugins run unprotected inside the MPC process: save your project before the first test.
