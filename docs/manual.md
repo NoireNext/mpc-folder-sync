@@ -1,5 +1,11 @@
 # MPC Folder Sync - Manual
 
+> **⚠️ Warning: use at your own risk.** This plugin runs `rsync` with your settings, and rsync does exactly what it is told. Basic experience with rsync and SSH is recommended.
+> - Files on the **target** with the same name are **overwritten** when they differ from the source. With `delete = yes`, files that exist only on the target are **deleted**.
+> - A wrong `dest` path (or a missing `/` at the end of `source`) can write into the wrong folder or replace the wrong data.
+> - **Always run a Dry Run first** (nothing is copied), check `Content/foldersync.log`, and point the target at a **dedicated, empty folder** for the first sync. Keep a separate backup of anything important. Leave `delete = no` unless you understand `--delete`.
+> - Provided as is, without warranty (see `LICENSE`).
+
 ## What it does
 
 It synchronises the folders you specify over the network using rsync. rsync compares source and
